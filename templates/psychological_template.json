@@ -1,0 +1,34 @@
+{
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "background_color": [0, 0, 0],
+    "padding": 50,
+    "top_margin": 0
+  },
+  "illustration": {
+    "max_height_ratio": 1.0,
+    "margin_bottom": 0,
+    "overlay_gradient": true
+  },
+  "content_area": {
+    "title": {
+      "font_size_ratio": 0.07,
+      "color": [255, 255, 255],
+      "margin_top": 400,
+      "line_height": 1.5
+    },
+    "body": {
+      "font_size_ratio": 0.038,
+      "color": [255, 255, 255],
+      "margin_top": 80, 
+      "line_height": 1.5
+    },
+    "footer": {
+      "font_size_ratio": 0.025,
+      "color": [180, 180, 180],
+      "padding": 60,
+      "text": "Psychological Insights • {date}"
+    }
+  }
+}
