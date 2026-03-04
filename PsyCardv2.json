@@ -13,7 +13,7 @@
       "typeVersion": 1,
       "position": [
         -352,
-        72
+        80
       ],
       "webhookId": "b25eaa33-85a3-42cc-b048-7fdfd1bf0e7a"
     },
@@ -27,7 +27,7 @@
       "typeVersion": 2,
       "position": [
         -128,
-        -120
+        -128
       ]
     },
     {
@@ -40,7 +40,7 @@
       "typeVersion": 2,
       "position": [
         1888,
-        -120
+        -128
       ]
     },
     {
@@ -54,7 +54,7 @@
       "typeVersion": 1,
       "position": [
         2112,
-        -120
+        -128
       ]
     },
     {
@@ -126,13 +126,13 @@
       "typeVersion": 1,
       "position": [
         3904,
-        -120
+        -128
       ]
     },
     {
       "parameters": {
         "chatId": "1230031341",
-        "text": "=✅ [Psychological Card] HOÀN TẤT BỘ ẢNH!\n📌 Series: `{{ $node[\"Build Series Context\"].json.series_title }}`\n📋 Desc: `{{ $node[\"Build Series Context\"].json.content }}\n#psychology #better #daily #selfimprovement #trending`\n📅 Ngày: {{ $node[\"Build Series Context\"].json.series_date }}\n📸 Tổng số: {{ $node[\"Build Series Context\"].json.totalRequired }} cards\n🚀 Đã upload thành công lên Google Drive.",
+        "text": "=✅ [Psychological Card] HOÀN TẤT BỘ ẢNH!\n📌 Series: `{{ $node[\"Build Series Context\"].json.series_title }}`\n📋 Desc: `{{ $node[\"Build Series Context\"].json.cards_list[0].content }}\n#psychology #better #daily #selfimprovement #trending`\n📅 Ngày: {{ $node[\"Build Series Context\"].json.series_date }}\n📸 Tổng số: {{ $node[\"Build Series Context\"].json.total_count }} cards\n🚀 Google Drive: https://drive.google.com/drive/u/0/folders/{{ $node[\"Pick FolderId\"].json.folderId }}",
         "additionalFields": {}
       },
       "id": "284471ba-f0a0-4b74-9f82-c1af4ef2a593",
@@ -141,7 +141,7 @@
       "typeVersion": 1.1,
       "position": [
         4352,
-        -120
+        -128
       ],
       "webhookId": "4bd9ffa8-7f25-4548-a99c-cd8baf088d16",
       "credentials": {
@@ -163,7 +163,7 @@
       "typeVersion": 1,
       "position": [
         1664,
-        -120
+        -128
       ],
       "webhookId": "9495646e-8267-4f2d-b6a2-9539e9621804",
       "credentials": {
@@ -212,7 +212,7 @@
       "typeVersion": 3,
       "position": [
         96,
-        -120
+        -128
       ],
       "alwaysOutputData": true,
       "credentials": {
@@ -239,7 +239,7 @@
       "typeVersion": 1,
       "position": [
         544,
-        -120
+        -128
       ]
     },
     {
@@ -265,7 +265,7 @@
       "typeVersion": 3,
       "position": [
         768,
-        -72
+        -80
       ],
       "credentials": {
         "googleDriveOAuth2Api": {
@@ -284,7 +284,7 @@
       "typeVersion": 2,
       "position": [
         992,
-        -72
+        -80
       ]
     },
     {
@@ -347,7 +347,7 @@
       "typeVersion": 1,
       "position": [
         -2144,
-        -120
+        -128
       ],
       "id": "f8e87875-8b48-43de-8f7b-80289be056b4"
     },
@@ -360,7 +360,7 @@
       "typeVersion": 1,
       "position": [
         -1920,
-        -120
+        -128
       ],
       "id": "11d187c7-ea9c-44f8-8567-9f1d7499bc46"
     },
@@ -391,7 +391,7 @@
       "typeVersion": 4,
       "position": [
         -1472,
-        -216
+        -224
       ],
       "id": "58adb3f0-f57b-4368-8575-ce99d489df08"
     },
@@ -404,7 +404,7 @@
       "typeVersion": 2,
       "position": [
         -1248,
-        -216
+        -224
       ],
       "id": "391d64e0-ce3e-4769-a6dd-313a673d76ef"
     },
@@ -423,14 +423,14 @@
     },
     {
       "parameters": {
-        "jsCode": "// Normalize output from Google Drive search.\n// When folder not found, Find Date Folder may still output an empty item.\nconst folderId = $json.id || null;\nreturn [{ json: { hasFolder: !!folderId, folderId } }];\n"
+        "jsCode": "const target = $node[\"Parse Psy\"].json.series_date;\nconst items = $input.all().map(i => i.json);\n\nconst exact = items.find(x => x?.name === target) || null;\nreturn [{ json: { hasFolder: !!exact, folderId: exact?.id ?? null, folderName: exact?.name ?? null } }];"
       },
       "name": "Found Folder Info",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
         320,
-        -120
+        -128
       ],
       "id": "f0365553-aea6-4acf-8739-8aaa31b80f30"
     },
@@ -443,7 +443,7 @@
       "typeVersion": 2,
       "position": [
         992,
-        -264
+        -272
       ],
       "id": "80d056fd-c75e-4653-9380-e60c14918138"
     },
@@ -456,7 +456,7 @@
       "typeVersion": 1,
       "position": [
         1216,
-        -120
+        -128
       ],
       "id": "ac4da03e-ce29-4013-b032-ca90572e5aed",
       "alwaysOutputData": true
@@ -470,7 +470,7 @@
       "typeVersion": 2,
       "position": [
         1440,
-        -120
+        -128
       ],
       "id": "532db6c3-3c25-4cd7-8e03-78510c4e2e7c"
     },
@@ -483,7 +483,7 @@
       "typeVersion": 1,
       "position": [
         -352,
-        -120
+        -128
       ],
       "id": "16b05b39-6020-45c4-b5f8-79dce2204042"
     },
@@ -503,7 +503,7 @@
       "typeVersion": 1,
       "position": [
         -2144,
-        -456
+        -464
       ],
       "id": "5e48be6e-20e6-4d2d-8105-ad96e1b6bfe5"
     },
@@ -516,7 +516,7 @@
       "typeVersion": 1,
       "position": [
         -1920,
-        -456
+        -464
       ],
       "id": "ab3300c1-4fd3-414a-9d13-cbee86d1a91a"
     },
@@ -539,7 +539,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ ({\n  model: 'gpt-5.2',\n  temperature: 0.7,\n  max_tokens: 2600,\n  messages: [\n    { role: 'system', content: 'You generate Psychological Card ACTIONABLE series in Vietnamese. Output MUST be valid JSON only (no markdown), matching schema: {series_metadata:{title,date,source_url},cards:[{type,card_index,headline,content,image_prompt}]}. Strict rules: cards[0] MUST be {type:\"cover\",card_index:0,headline:series_metadata.title,content:10-15 word hook}. Cards 1..N MUST be {type:\"content\",card_index:1..N} with practical step-by-step guidance. Each content card 40-60 Vietnamese words. Plain text only: no ** __ # ` [ ] ( ) and no bullets - or •. No emojis. 5-7 cards total. image_prompt: English cinematic, portrait 9:16, no text/logo/watermark. Topic must be NEW vs provided history (case-insensitive; ignore (Duplicate) suffix). Return ONLY JSON. IMPORTANT: For content cards, headline MUST NOT include step numbering or the word \"Bước\"/\"Step\" (template will auto-number).' },\n    { role: 'user', content: 'Topic history table (markdown):\\n\\n' + ($node['Read Topic History (Actionable)'].json.stdout || '') + '\\n\\nAttempt: ' + String($node['Attempt Counter (Actionable)'].json.attempt) + '\\nGenerate one ACTIONABLE series for today date in dd-mm-YYYY format. source_url can be empty string. Return JSON only.' }\n  ]\n}) }}",
+        "jsonBody": "={{ ({\n  model: 'gpt-5.2',\n  temperature: 0.7,\n  max_tokens: 2600,\n  messages: [\n    { role: 'system', content: 'You generate Psychological Card ACTIONABLE series in natural, high-quality Vietnamese.\\n\\nOutput MUST be valid JSON only (no markdown), matching schema:\\n{series_metadata:{title,date,source_url}, cards:[{type,card_index,headline,content,image_prompt}]}\\n\\nStrict rules:\\n- cards[0] MUST be {type:\\\"cover\\\", card_index:0, headline:series_metadata.title, content:10-15 word hook}\\n- Cards 1..N MUST be {type:\\\"content\\\", card_index:1..N} with practical step-by-step guidance\\n- Each content card: 40-60 Vietnamese words\\n- Plain text only: no ** __ # ` [ ] ( ) and no bullets '-' or '•'. No emojis.\\n- 5-7 cards total\\n- image_prompt: English cinematic, portrait 9:16, no text/logo/watermark\\n- Topic must be NEW vs provided history (case-insensitive; ignore (Duplicate) suffix)\\n- Return ONLY JSON\\n\\nVietnamese phrasing quality (VERY IMPORTANT):\\n- Write like a seasoned Vietnamese psychologist/coach: smooth, idiomatic, not literal/robotic.\\n- Avoid awkward noun stacks like: \\\"6 Thực Hành Phục Hồi...\\\". Use natural templates:\\n  \\\"6 bước phục hồi khi ...\\\", \\\"6 cách ...\\\", \\\"6 việc bạn có thể làm khi ...\\\", \\\"6 chiến lược ...\\\".\\n- Cover title MUST start with a number + classifier when it is a list (e.g., \\\"6 bước...\\\", \\\"5 cách...\\\").\\n- For content card headlines: short verb-led phrases (2-6 words), natural Vietnamese, no awkward calques.\\n  Examples: \\\"Hạ nhịp cơ thể\\\", \\\"Gọi tên cảm xúc\\\", \\\"Giảm kỳ vọng\\\", \\\"Làm nhỏ việc\\\".\\n- Do NOT include step numbering or the word \\\"Bước\\\"/\\\"Step\\\" in content card headlines (template will auto-number).\\n- Do NOT use overly formal Sino-Vietnamese chains; prefer simple Vietnamese.\\n' },\n    { role: 'user', content: 'Topic history table (markdown):\\n\\n' + ($node['Read Topic History (Actionable)'].json.stdout || '') + '\\n\\nAttempt: ' + String($node['Attempt Counter (Actionable)'].json.attempt) + '\\nGenerate one ACTIONABLE series for today date in dd-mm-YYYY format. source_url can be empty string. Return JSON only.' }\n  ]\n}) }}",
         "options": {}
       },
       "name": "LLM Generate Psy JSON (Actionable)",
@@ -586,7 +586,7 @@
       "typeVersion": 1,
       "position": [
         -352,
-        -456
+        -464
       ],
       "id": "c70307ff-e049-4711-8040-bf9701bd89fc"
     },
@@ -599,7 +599,7 @@
       "typeVersion": 2,
       "position": [
         -1696,
-        -120
+        -128
       ],
       "id": "66aac715-5c85-4dd9-8a6b-24d0bec46c01"
     },
@@ -612,7 +612,7 @@
       "typeVersion": 2,
       "position": [
         -1696,
-        -456
+        -464
       ],
       "id": "8769e127-ffd5-40c7-8e50-d0a2a3def340"
     },
@@ -625,7 +625,7 @@
       "typeVersion": 2,
       "position": [
         -1024,
-        -216
+        -224
       ],
       "id": "acb77352-efdd-42da-a23b-80a4daa66061"
     },
@@ -658,7 +658,7 @@
       "typeVersion": 1,
       "position": [
         -800,
-        -120
+        -128
       ],
       "id": "f015e3de-17d7-4579-b159-10993da693e8"
     },
@@ -678,7 +678,7 @@
       "typeVersion": 1,
       "position": [
         -800,
-        -456
+        -464
       ],
       "id": "260f29a4-8a11-470f-bc2e-659e3b1e67a0"
     },
@@ -692,7 +692,7 @@
       "typeVersion": 1,
       "position": [
         4128,
-        -120
+        -128
       ],
       "continueOnFail": true
     }
@@ -1201,7 +1201,7 @@
     "availableInMCP": false,
     "callerPolicy": "workflowsFromSameOwner"
   },
-  "versionId": "1aafd8bf-7b4d-4774-b298-2a368e0757bb",
+  "versionId": "829f6f05-4a42-46e0-985b-9ac53d46682e",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "d77909ef1f46b4205dec3da762952abead8070f86988ea14785a6453a6b2fda5"
